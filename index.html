@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JHUNMAR — UI/UX Designer Portfolio</title>
+  <meta
+    name="description"
+    content="Minimalist, monochrome editorial UI/UX portfolio of Mc Jhunmar M. Vidas (JHUNMAR), a Google UX Design Certified designer based in Taguig City, Metro Manila."
+  />
+
+  <!-- Fonts: Outfit (geometric display wordmark & headings) + Plus Jakarta Sans (body) + JetBrains Mono (subtle specs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="is-building">
+  <!-- Skip Link for Keyboard Accessibility -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Global Custom Icon-Only Figma Cursor (Desktop pointer: fine only, NO name pill) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <div class="custom-cursor__arrow-wrap">
+      <svg
+        class="custom-cursor__arrow"
+        width="21"
+        height="25"
+        viewBox="0 0 21 25"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M2.2 1.8L18.2 11.8L10.7 13.6L7.3 21.6L2.2 1.8Z"
+          fill="#000000"
+          stroke="#FFFFFF"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+    <!-- Floating badge shown exclusively when hovering a Project card on desktop -->
+    <div class="custom-cursor__project-badge" id="customCursorBadge">View Project ↗</div>
+  </div>
+
+  <!-- Choreographed Multi-Cursor Design Assembly Intro Layer (~2.9s on first load) -->
+  <div class="build-stage" id="buildStage" aria-hidden="true">
+    <!-- Subtle selection frames injected dynamically with Figma corner handles -->
+    <div class="build-frames" id="buildFrames"></div>
+
+    <!-- Ghost Cursor 1: Classic Pointer Arrow (places brand wordmark, buttons) -->
+    <div class="ghost-cursor" id="ghostCursorArrow">
+      <svg width="20" height="24" viewBox="0 0 20 24" fill="none">
+        <path
+          d="M2 1.6L17.4 11.2L10.1 13L6.9 20.6L2 1.6Z"
+          fill="#0D99FF"
+          stroke="#FFFFFF"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+
+    <!-- Ghost Cursor 2: Text I-Beam Cursor (places nav links & bio copy) -->
+    <div class="ghost-cursor" id="ghostCursorText">
+      <svg width="16" height="22" viewBox="0 0 16 22" fill="none">
+        <path
+          d="M5 2H11M5 20H11M8 2V20"
+          stroke="#FFFFFF"
+          stroke-width="4"
+          stroke-linecap="square"
+        />
+        <path
+          d="M5 2H11M5 20H11M8 2V20"
+          stroke="#000000"
+          stroke-width="1.8"
+          stroke-linecap="square"
+        />
+      </svg>
+    </div>
+
+    <!-- Ghost Cursor 3: Layout Crosshair / Plus Cursor (places 6 staggered cards & stats) -->
+    <div class="ghost-cursor" id="ghostCursorCross">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <path d="M11 2V20M2 11H20" stroke="#FFFFFF" stroke-width="4" stroke-linecap="square" />
+        <path d="M11 2V20M2 11H20" stroke="#111111" stroke-width="1.8" stroke-linecap="square" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Minimalist Sticky Top Navigation Bar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a href="#home" class="brand-wordmark" data-nav="home" data-build="brand" aria-label="JHUNMAR Home">
+        JHUNMAR
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#home" class="site-nav__link is-active" data-nav="home" data-build="nav-1">Home</a>
+        <a href="#projects" class="site-nav__link" data-nav="projects" data-build="nav-2">Projects</a>
+        <a href="#about" class="site-nav__link" data-nav="about" data-build="nav-3">About me</a>
+      </nav>
+
+      <!-- Mobile Animated Hamburger Toggle -->
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <span class="nav-toggle__line"></span>
+        <span class="nav-toggle__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Monochrome Overlay Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu__inner container">
+      <nav class="mobile-menu__nav" aria-label="Mobile navigation">
+        <a href="#home" class="mobile-menu__link" data-mobile-nav="home">Home</a>
+        <a href="#projects" class="mobile-menu__link" data-mobile-nav="projects">Projects</a>
+        <a href="#about" class="mobile-menu__link" data-mobile-nav="about">About me</a>
+        <a href="#contact" class="mobile-menu__link mobile-menu__link--cta" data-mobile-nav="contact">Get in touch ↗</a>
+      </nav>
+      <div class="mobile-menu__meta">
+        <p>Taguig City, Metro Manila</p>
+        <a href="mailto:vidasmcjhunmar@gmail.com">vidasmcjhunmar@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content" tabindex="-1">
+    <!-- ================================================================
+         VIEW 1: HOME
+         ================================================================ -->
+    <div class="view view--home is-active" id="viewHome" data-view="home">
+      <!-- HERO SECTION -->
+      <section class="hero" id="home" aria-label="Introduction">
+        <div class="container hero__container">
+          <!-- Larger Centerpiece 6-Tile Interactive 3D Flip Card Grid -->
+          <div class="hero-collage-wrap">
+            <div
+              class="hero-collage"
+              id="heroCollage"
+              role="group"
+              aria-label="Interactive 6-tile designer showcase. Hover or press Enter on each tile to reveal portrait crop."
+            >
+              <!-- Rendered dynamically from PORTFOLIO_DATA.heroCards -->
+            </div>
+          </div>
+
+          <!-- Bottom Hero Strip -->
+          <div class="hero__bottom">
+            <div class="hero__bio-block">
+              <p class="hero__bio" data-build="bio">
+                UI/UX designer crafting minimalist,<br class="hero__bio-break" />
+                user-centered digital experiences.
+              </p>
+
+              <div class="hero__actions">
+                <a href="#contact" class="btn btn--primary" data-scroll="contact" data-build="btn-1">
+                  Get in touch
+                </a>
+                <a
+                  href="#resume"
+                  class="btn btn--secondary"
+                  id="heroResumeBtn"
+                  data-resume
+                  data-build="btn-2"
+                >
+                  My resume
+                </a>
+              </div>
+            </div>
+
+            <div class="hero__stats" aria-label="Experience and project highlights">
+              <div class="stat" data-build="stat-1">
+                <span class="stat__value">1yr+</span>
+                <span class="stat__label">Experience</span>
+              </div>
+              <div class="stat" data-build="stat-2">
+                <span class="stat__value">4</span>
+                <span class="stat__label">Projects</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION (Borderless 2×2 Grid + Cursor-Following "View Project ↗") -->
+      <section class="projects section" id="projects" aria-labelledby="projectsHeading">
+        <div class="container">
+          <div class="section-header reveal">
+            <h2 class="section-title" id="projectsHeading">Projects</h2>
+          </div>
+
+          <div class="projects-grid" id="projectsGrid">
+            <!-- Rendered dynamically from PORTFOLIO_DATA.projects -->
+          </div>
+        </div>
+      </section>
+
+      <!-- "HOW I WORK?" SECTION (Scroll-Linked Dynamic Scale Accordion) -->
+      <section class="process section" id="process" aria-labelledby="processHeading">
+        <div class="container">
+          <div class="section-header reveal">
+            <h2 class="section-title" id="processHeading">How I work?</h2>
+          </div>
+
+          <ol class="process-list" id="processList">
+            <!-- Rendered dynamically from PORTFOLIO_DATA.process -->
+          </ol>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================
+         VIEW 2: PROJECT CASE STUDY (Hash Route: #project/<slug>)
+         ================================================================ -->
+    <div class="view view--project" id="viewProject" data-view="project" hidden>
+      <article class="case-study" id="caseStudyContent">
+        <!-- Populated dynamically when a project card is clicked -->
+      </article>
+    </div>
+
+    <!-- ================================================================
+         VIEW 3: ABOUT ME (Hash Route: #about)
+         ================================================================ -->
+    <div class="view view--about" id="viewAbout" data-view="about" hidden>
+      <section class="about-page" id="aboutContent">
+        <!-- Populated dynamically from PORTFOLIO_DATA.profile -->
+      </section>
+    </div>
+  </main>
+
+  <!-- Full-Width Solid Black Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="site-footer__top reveal">
+        <div class="site-footer__cta">
+          <p class="site-footer__eyebrow">Start your project with me</p>
+          <a
+            href="mailto:vidasmcjhunmar@gmail.com"
+            class="site-footer__heading"
+            id="footerGetInTouch"
+            data-copy-email="vidasmcjhunmar@gmail.com"
+            title="Click to email or copy vidasmcjhunmar@gmail.com"
+          >
+            Get in touch
+          </a>
+        </div>
+
+        <ul class="social-list" id="footerSocials" aria-label="Social links">
+          <!-- Rendered dynamically from PORTFOLIO_DATA.profile.socials -->
+        </ul>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p class="site-footer__copy">
+          © <span id="currentYear">2026</span> Mc Jhunmar M. Vidas · Taguig City, Metro Manila
+        </p>
+
+        <div class="site-footer__controls">
+          <button
+            type="button"
+            class="footer-control-btn"
+            id="replayIntroBtn"
+          >
+            Replay intro ↺
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimalist Monochrome Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
