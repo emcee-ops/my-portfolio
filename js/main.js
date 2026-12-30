@@ -94,15 +94,15 @@
   function getSocialIcon(id) {
     switch (id) {
       case "gmail":
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg>`;
+        return `<span class="material-symbols-rounded" aria-hidden="true">mail</span>`;
       case "facebook":
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9h3V5h-3c-2.2 0-4 1.8-4 4v3H7v4h3v4h4v-4h3l1-4h-4V9z"/></svg>`;
+        return `<span class="material-symbols-rounded" aria-hidden="true">public</span>`;
       case "instagram":
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r="0.8" fill="currentColor" stroke="none"/></svg>`;
+        return `<span class="material-symbols-rounded" aria-hidden="true">photo_camera</span>`;
       case "linkedin":
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M8 10v6"/><circle cx="8" cy="7.5" r="0.8" fill="currentColor" stroke="none"/><path d="M12 16v-6"/><path d="M12 12.5c0-1.4 1.1-2.5 2.5-2.5S17 11.1 17 12.5V16"/></svg>`;
+        return `<span class="material-symbols-rounded" aria-hidden="true">work</span>`;
       default:
-        return "";
+        return `<span class="material-symbols-rounded" aria-hidden="true">link</span>`;
     }
   }
 
@@ -163,13 +163,7 @@
             <div class="mk-phone" style="transform:translateY(-8%);">
               <div class="mk-phone__notch"></div>
               <div class="mk-furry-photo">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-                  <circle cx="6.5" cy="9.5" r="2"/>
-                  <circle cx="10.2" cy="6.2" r="2"/>
-                  <circle cx="14.2" cy="6.2" r="2"/>
-                  <circle cx="17.8" cy="9.5" r="2"/>
-                  <path d="M12 11.2c-3 0-5.2 2.4-5.2 4.8 0 1.6 1.2 2.5 2.7 2.5 1 0 1.8-.4 2.5-.4s1.5.4 2.5.4c1.5 0 2.7-.9 2.7-2.5 0-2.4-2.2-4.8-5.2-4.8z"/>
-                </svg>
+                <span class="material-symbols-rounded is-filled" style="font-size:28px;" aria-hidden="true">pets</span>
               </div>
               <div class="mk-line"></div>
               <div class="mk-line mk-line--short"></div>
@@ -257,7 +251,7 @@
         >
           <div class="flip-card__inner">
             <div class="flip-card__face flip-card__front">
-              <span class="flip-card__hint" aria-hidden="true">Tap ↻</span>
+              <span class="flip-card__hint" aria-hidden="true">Tap <span class="material-symbols-rounded" aria-hidden="true">refresh</span></span>
               <span class="flip-card__label">${card.label}</span>
             </div>
             <div class="flip-card__face flip-card__back">
@@ -309,7 +303,7 @@
             </h3>
             <p class="project-card__desc">${project.shortDescription}</p>
             <a href="${href}" class="project-card__cta-mobile" data-project-link="${project.slug}"${extAttrs}>
-              View Project ↗
+              View Project <span class="material-symbols-rounded" aria-hidden="true">north_east</span>
             </a>
           </div>
         </article>`;
@@ -366,14 +360,319 @@
       .join("");
   }
 
+  let activeFurryController = null;
+
+  function renderFurryCaseStudy(project, nextProject) {
+    const approaches = project.approaches || [];
+    const logoSvg = {
+      vetster: `<svg viewBox="0 0 180 44" width="136" height="34"><path d="M10 8l14 28L38 8" fill="none" stroke="#ff3d8b" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 8l6 14 6-14" fill="none" stroke="#ff3d8b" stroke-width="3" stroke-linejoin="round"/><text x="50" y="31" fill="#0e2a47" font-family="Outfit,sans-serif" font-size="25" font-weight="800" letter-spacing="-0.8">Vetster</text></svg>`,
+      pawp: `<svg viewBox="0 0 160 48" width="124" height="36"><circle cx="28" cy="24" r="18" fill="#ffd1e8"/><circle cx="22" cy="19" r="2.2" fill="#111"/><path d="M31 19q3-3 6 0" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/><path d="M24 26q4 5 8 0" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/><text x="56" y="32" fill="#111" font-family="Outfit,sans-serif" font-size="27" font-weight="800" letter-spacing="-1">pawp</text></svg>`,
+      airvet: `<svg viewBox="0 0 160 44" width="124" height="34"><text x="80" y="32" text-anchor="middle" fill="#0066ff" font-family="Outfit,sans-serif" font-size="31" font-weight="800" letter-spacing="-1.6">airvet</text></svg>`,
+      petdesk: `<svg viewBox="0 0 180 44" width="138" height="34"><circle cx="20" cy="22" r="14" fill="#6b35d6"/><g fill="#fff" transform="translate(20 23)"><ellipse cx="0" cy="3" rx="4.2" ry="3.2"/><circle cx="-5" cy="-3" r="1.8"/><circle cx="-1.8" cy="-5.8" r="1.8"/><circle cx="1.8" cy="-5.8" r="1.8"/><circle cx="5" cy="-3" r="1.8"/></g><text x="42" y="31" fill="#2d1666" font-family="Outfit,sans-serif" font-size="25" font-weight="800" letter-spacing="-0.8">PetDesk</text></svg>`
+    };
+    const logosHtml = ["vetster", "pawp", "airvet", "petdesk"]
+      .map((k) => `<div class="furry-cs__logo-item">${logoSvg[k]}</div>`)
+      .join("");
+
+    caseStudyContent.innerHTML = `
+      <div class="furry-cs">
+        <div class="container">
+          <div class="furry-cs__topbar">
+            <a href="#projects" class="furry-cs__nav-btn furry-cs__nav-btn--back" data-nav="projects"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span> Back</a>
+            <a href="#project/${nextProject.slug}" class="furry-cs__nav-btn furry-cs__nav-btn--next">Next Project <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a>
+          </div>
+
+          <figure class="furry-cs__hero">
+            <img src="assets/furry-hero.png" alt="Furry App — Pet social feed and veterinary telehealth platform" />
+            <a
+              href="${project.prototypeUrl || "#prototype"}"
+              class="furry-cs__proto-hotspot"
+              data-prototype-link="${project.prototypeUrl || "#prototype"}"
+              ${project.prototypeUrl && project.prototypeUrl !== "#prototype" ? `target="_blank" rel="noopener noreferrer"` : ""}
+              aria-label="Try Furry App interactive prototype"
+              title="Try it in prototype"
+            ></a>
+          </figure>
+
+          <section class="furry-cs__story" aria-label="Problem and Overview">
+            <article class="furry-cs__story-card">
+              <h2 class="furry-cs__story-label">Problem</h2>
+              <p class="furry-cs__scrub" data-furry-scrub>
+                Pet parents are forced to choose between <strong>unverified social media advice</strong> and <strong>expensive clinic visits</strong> for everyday questions, with no trusted space for quick, verified vet guidance.
+              </p>
+            </article>
+
+            <article class="furry-cs__story-card">
+              <h2 class="furry-cs__story-label">Overview</h2>
+              <p class="furry-cs__scrub" data-furry-scrub>
+                Furry is a <strong>mobile app</strong> that bridges the gap between casual pet social feeds and veterinary telehealth. It gives pet parents one <strong>trusted place to share</strong> everyday updates, <strong>get quick verified vet advice</strong>, and <strong>book private, upfront-priced appointments</strong> with automatic medical context.
+              </p>
+            </article>
+          </section>
+        </div>
+
+        <section class="furry-cs__approach" id="furryApproach">
+          <div class="furry-cs__approach-sticky">
+            <div class="container">
+              <div class="furry-cs__approach-grid">
+                <div class="furry-cs__approach-left">
+                  <h2 class="furry-cs__approach-heading">My Approach</h2>
+
+                  <div class="furry-cs__copy-stage">
+                    ${approaches
+                      .map(
+                        (a, i) => `
+                      <div class="furry-cs__copy-item${i === 0 ? " is-active" : ""}" data-furry-copy="${i}">
+                        <h3 class="furry-cs__copy-title">${a.title}</h3>
+                        <p class="furry-cs__copy-caption">${a.caption}</p>
+                      </div>`
+                      )
+                      .join("")}
+                  </div>
+
+                  <div class="furry-cs__approach-ticks" aria-label="Approach steps">
+                    ${approaches
+                      .map(
+                        (a, i) => `
+                      <button type="button" class="furry-cs__tick${i === 0 ? " is-active" : ""}" data-furry-tick="${i}" aria-label="View approach ${i + 1}: ${a.title}"></button>`
+                      )
+                      .join("")}
+                  </div>
+                </div>
+
+                <div class="furry-cs__approach-media">
+                  ${approaches
+                    .map(
+                      (a, i) => `
+                    <div class="furry-cs__approach-slide${i === 0 ? " is-active" : ""}" data-furry-slide="${i}">
+                      <img src="${a.image}" alt="${a.title}" loading="eager" />
+                    </div>`
+                    )
+                    .join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="furry-cs__process" id="furryProcess">
+          <div class="furry-cs__process-sticky">
+            <div class="container">
+              <div class="furry-cs__process-grid">
+                <div>
+                  <h2 class="furry-cs__process-heading">Design Process</h2>
+                  <ol class="furry-cs__process-list">
+                    <li class="furry-cs__step is-active" data-furry-step="0"><span>1</span><span class="furry-cs__step-dots"></span><span>Wireframe</span></li>
+                    <li class="furry-cs__step" data-furry-step="1"><span>2</span><span class="furry-cs__step-dots"></span><span>High Fidelity</span></li>
+                    <li class="furry-cs__step" data-furry-step="2"><span>3</span><span class="furry-cs__step-dots"></span><span>Design Kit</span></li>
+                  </ol>
+                </div>
+
+                <div class="furry-cs__process-visual">
+                  <div class="furry-cs__screen is-active" data-furry-screen="0">
+                    <svg viewBox="0 0 520 520" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="520" height="520" fill="#f2f2f2"/><g transform="translate(260 278) rotate(8)"><rect x="-102" y="-196" width="204" height="392" rx="34" fill="#111"/><rect x="-92" y="-186" width="184" height="372" rx="26" fill="#fff"/><rect x="-32" y="-176" width="64" height="9" rx="4.5" fill="#111"/><rect x="-74" y="-142" width="148" height="100" rx="10" fill="none" stroke="#b5b5c0" stroke-width="2" stroke-dasharray="5 5"/><line x1="-74" y1="-142" x2="74" y2="-42" stroke="#d4d4dc" stroke-width="1.5"/><line x1="74" y1="-142" x2="-74" y2="-42" stroke="#d4d4dc" stroke-width="1.5"/><rect x="-74" y="-22" width="108" height="12" rx="4" fill="#dcdce2"/><rect x="-74" y="0" width="148" height="8" rx="4" fill="#e9e9ee"/><rect x="-74" y="16" width="128" height="8" rx="4" fill="#e9e9ee"/><rect x="-74" y="48" width="148" height="72" rx="10" fill="#f3f3f6"/><rect x="-74" y="136" width="148" height="32" rx="16" fill="#111" opacity="0.14"/></g></svg>
+                  </div>
+                  <div class="furry-cs__screen" data-furry-screen="1">
+                    <svg viewBox="0 0 520 520" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="520" height="520" fill="#fff4ee"/><g transform="translate(260 278) rotate(8)"><rect x="-102" y="-196" width="204" height="392" rx="34" fill="#111"/><rect x="-92" y="-186" width="184" height="372" rx="26" fill="#fff"/><rect x="-32" y="-176" width="64" height="9" rx="4.5" fill="#111"/><text x="-72" y="-140" fill="#ff6c30" font-family="Outfit,sans-serif" font-size="17" font-weight="800">furry</text><rect x="-74" y="-122" width="148" height="122" rx="14" fill="#ffe1d1"/><circle cx="0" cy="-62" r="32" fill="#d9a579"/><rect x="-74" y="18" width="118" height="12" rx="6" fill="#111" opacity="0.88"/><rect x="-74" y="38" width="140" height="8" rx="4" fill="#8c8c8c" opacity="0.45"/><rect x="-74" y="64" width="148" height="52" rx="12" fill="#fff4ee"/><rect x="-74" y="132" width="148" height="36" rx="18" fill="#ff6c30"/><rect x="-38" y="147" width="76" height="6" rx="3" fill="#fff"/></g></svg>
+                  </div>
+                  <div class="furry-cs__screen" data-furry-screen="2">
+                    <svg viewBox="0 0 520 520" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="520" height="520" fill="#f2f2f2"/><g transform="translate(260 278) rotate(8)"><rect x="-102" y="-196" width="204" height="392" rx="34" fill="#111"/><rect x="-92" y="-186" width="184" height="372" rx="26" fill="#fff"/><rect x="-32" y="-176" width="64" height="9" rx="4.5" fill="#111"/><text x="-72" y="-140" fill="#111" font-family="Outfit,sans-serif" font-size="14" font-weight="800">Design Kit</text><rect x="-72" y="-120" width="32" height="32" rx="8" fill="#ff6c30"/><rect x="-34" y="-120" width="32" height="32" rx="8" fill="#fff4ee"/><rect x="4" y="-120" width="32" height="32" rx="8" fill="#9cd464"/><rect x="42" y="-120" width="32" height="32" rx="8" fill="#111"/><rect x="-72" y="-72" width="146" height="58" rx="10" fill="#f4f4f4"/><text x="-58" y="-36" fill="#111" font-family="Outfit,sans-serif" font-size="24" font-weight="800">Aa</text><rect x="-72" y="4" width="146" height="32" rx="16" fill="#ff6c30"/><rect x="-72" y="48" width="146" height="32" rx="16" fill="#111"/><rect x="-72" y="92" width="146" height="32" rx="16" fill="#f0f0f0"/></g></svg>
+                  </div>
+                </div>
+              </div>
+              <p class="furry-cs__cue is-visible" id="furryProcessCue"><span class="material-symbols-rounded" aria-hidden="true">arrow_upward</span> Scroll to explore process</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="furry-cs__platforms">
+          <h2 class="furry-cs__centered-heading">Existing Platforms</h2>
+          <p class="furry-cs__platforms-intro">
+            While telehealth apps lack social feeds and care trackers lack instant community,
+            <img src="assets/furry-logo.png" alt="furry" class="furry-cs__inline-logo-img" />
+            <strong>bridges the gap by combining a social pet feed, verified vet triage, and one-tap booking in one place.</strong>
+          </p>
+          <div class="furry-cs__marquee">
+            <div class="furry-cs__marquee-track">${logosHtml}${logosHtml}${logosHtml}${logosHtml}</div>
+          </div>
+        </section>
+
+        <section class="furry-cs__impact">
+          <div class="container">
+            <h2 class="furry-cs__centered-heading">Projected Impact</h2>
+            <div class="furry-cs__impact-grid" id="furryImpactGrid">
+              <article class="furry-cs__impact-card">
+                <p class="furry-cs__impact-val" data-furry-from="0" data-furry-to="60" data-furry-suffix="% Faster">60% Faster</p>
+                <p class="furry-cs__impact-sub">Vet telehealth response time</p>
+              </article>
+              <article class="furry-cs__impact-card">
+                <p class="furry-cs__impact-val" data-furry-from="1" data-furry-to="3" data-furry-suffix="x Higher">3x Higher</p>
+                <p class="furry-cs__impact-sub">User engagement vs. generic pet apps</p>
+              </article>
+              <article class="furry-cs__impact-card">
+                <p class="furry-cs__impact-val" data-furry-from="0" data-furry-to="85" data-furry-suffix="% Complete">85% Complete</p>
+                <p class="furry-cs__impact-sub">Pet medical context before visits</p>
+              </article>
+            </div>
+            <p class="furry-cs__disclaimer">Projected metrics based on UX hypotheses and concept testing; not live production data.</p>
+          </div>
+        </section>
+      </div>`;
+
+    initFurryInteractions(approaches.length);
+  }
+
+  function initFurryInteractions(approachCount) {
+    // 1. Scroll-scrubbed Problem & Overview word reveal + blinking cursor
+    const scrubs = Array.from(caseStudyContent.querySelectorAll("[data-furry-scrub]")).map((p) => {
+      const nodes = Array.from(p.childNodes);
+      const words = [];
+      p.innerHTML = "";
+      nodes.forEach((node) => {
+        const isBold = node.nodeType === 1 && node.tagName === "STRONG";
+        (node.textContent || "").split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            p.appendChild(document.createTextNode(" "));
+            return;
+          }
+          const span = document.createElement("span");
+          span.className = "furry-cs__word" + (isBold ? " is-bold" : "");
+          span.textContent = part;
+          p.appendChild(span);
+          words.push(span);
+        });
+      });
+      const caret = document.createElement("span");
+      caret.className = "furry-cs__caret";
+      caret.setAttribute("aria-hidden", "true");
+      p.appendChild(caret);
+      return { el: p, words, caret, last: -1 };
+    });
+
+    // 2. My Approach — single big card scroll swapper
+    const approachEl = document.getElementById("furryApproach");
+    const approachCopies = Array.from(caseStudyContent.querySelectorAll("[data-furry-copy]"));
+    const approachSlides = Array.from(caseStudyContent.querySelectorAll("[data-furry-slide]"));
+    const approachTicks = Array.from(caseStudyContent.querySelectorAll("[data-furry-tick]"));
+    let currentApproach = 0;
+
+    function setApproach(idx) {
+      const clamped = Math.max(0, Math.min(approachCount - 1, idx));
+      if (clamped === currentApproach && approachSlides[clamped]?.classList.contains("is-active")) return;
+      currentApproach = clamped;
+      approachCopies.forEach((c, i) => c.classList.toggle("is-active", i === clamped));
+      approachSlides.forEach((s, i) => s.classList.toggle("is-active", i === clamped));
+      approachTicks.forEach((t, i) => t.classList.toggle("is-active", i === clamped));
+    }
+
+    approachTicks.forEach((tick, i) => {
+      tick.addEventListener("click", () => {
+        if (!approachEl) return;
+        const scrollable = approachEl.offsetHeight - window.innerHeight;
+        if (scrollable <= 0) { setApproach(i); return; }
+        const targetTop = approachEl.offsetTop + (i / approachCount) * scrollable + 12;
+        window.scrollTo({ top: targetTop, behavior: prefersReducedMotion.matches ? "auto" : "smooth" });
+      });
+    });
+
+    // 3. Design Process — scroll-pinned 3-stage switcher
+    const processEl = document.getElementById("furryProcess");
+    const steps = Array.from(caseStudyContent.querySelectorAll("[data-furry-step]"));
+    const screens = Array.from(caseStudyContent.querySelectorAll("[data-furry-screen]"));
+    const processCue = document.getElementById("furryProcessCue");
+    let currentStage = 0;
+
+    function updateFurryScroll() {
+      if (viewProject.hidden || prefersReducedMotion.matches) return;
+      const vh = window.innerHeight;
+
+      scrubs.forEach((item) => {
+        const rect = item.el.getBoundingClientRect();
+        const raw = (vh * 0.85 - rect.top) / (vh * 0.56);
+        const progress = Math.max(0, Math.min(1, raw));
+        const count = Math.round(progress * item.words.length);
+        if (count === item.last) return;
+        item.last = count;
+        item.words.forEach((w, idx) => w.classList.toggle("is-lit", idx < count));
+        if (count <= 0) item.el.insertBefore(item.caret, item.words[0]);
+        else if (count >= item.words.length) item.el.appendChild(item.caret);
+        else item.words[count - 1].after(item.caret);
+      });
+
+      if (approachEl && approachCount > 0) {
+        const scrollable = approachEl.offsetHeight - vh;
+        if (scrollable > 0) {
+          const rect = approachEl.getBoundingClientRect();
+          const p = Math.max(0, Math.min(0.999, -rect.top / scrollable));
+          setApproach(Math.floor(p * approachCount));
+        }
+      }
+
+      if (processEl) {
+        const scrollable = processEl.offsetHeight - vh;
+        if (scrollable > 0) {
+          const rect = processEl.getBoundingClientRect();
+          const p = Math.max(0, Math.min(0.999, -rect.top / scrollable));
+          const st = Math.floor(p * 3);
+          if (st !== currentStage) {
+            currentStage = st;
+            steps.forEach((s, i) => s.classList.toggle("is-active", i === st));
+            screens.forEach((sc, i) => sc.classList.toggle("is-active", i === st));
+            if (processCue) processCue.classList.toggle("is-visible", st === 0);
+          }
+        }
+      }
+    }
+
+    // 4. Projected Impact count-up (once)
+    const impactGrid = document.getElementById("furryImpactGrid");
+    const metricEls = Array.from(caseStudyContent.querySelectorAll("[data-furry-to]"));
+    let counted = false;
+    function runCount() {
+      if (counted) return;
+      counted = true;
+      metricEls.forEach((el) => {
+        const from = parseFloat(el.getAttribute("data-furry-from") || "0");
+        const to = parseFloat(el.getAttribute("data-furry-to") || "0");
+        const suffix = el.getAttribute("data-furry-suffix") || "";
+        if (prefersReducedMotion.matches) { el.textContent = `${to}${suffix}`; return; }
+        const start = performance.now();
+        function step(now) {
+          const p = Math.min((now - start) / 1400, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = `${Math.round(from + (to - from) * eased)}${suffix}`;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        el.textContent = `${from}${suffix}`;
+        requestAnimationFrame(step);
+      });
+    }
+    if (impactGrid && "IntersectionObserver" in window) {
+      const obs = new IntersectionObserver((entries, o) => {
+        if (entries.some((e) => e.isIntersecting)) { runCount(); o.disconnect(); }
+      }, { threshold: 0.3 });
+      obs.observe(impactGrid);
+    }
+
+    activeFurryController = { update: updateFurryScroll };
+    updateFurryScroll();
+  }
+
   function renderCaseStudy(slug) {
     const idx = DATA.projects.findIndex((p) => p.slug === slug);
     const project = DATA.projects[idx >= 0 ? idx : 0];
     const nextProject = DATA.projects[(idx + 1) % DATA.projects.length];
 
+    if (project.slug === "furry-app") {
+      renderFurryCaseStudy(project, nextProject);
+      return;
+    }
+    activeFurryController = null;
+
     caseStudyContent.innerHTML = `
       <div class="container">
-        <a href="#projects" class="case-study__back" data-nav="projects">← Back to Projects</a>
+        <a href="#projects" class="case-study__back" data-nav="projects"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span> Back to Projects</a>
 
         <header class="case-study__header">
           <p class="case-study__eyebrow">${project.category} · ${project.year}</p>
@@ -449,7 +748,7 @@
         <div class="case-study__next">
           <a href="#project/${nextProject.slug}" class="case-study__next-link">
             <span class="case-study__next-label">Next Project</span>
-            <span class="case-study__next-title">${nextProject.title} ↗</span>
+            <span class="case-study__next-title">${nextProject.title} <span class="material-symbols-rounded" aria-hidden="true">north_east</span></span>
           </a>
           <a href="#contact" class="btn btn--primary" data-scroll="contact">Discuss this project</a>
         </div>
@@ -460,7 +759,7 @@
     const p = DATA.profile;
     aboutContent.innerHTML = `
       <div class="container">
-        <a href="#home" class="case-study__back" data-nav="home">← Back to Home</a>
+        <a href="#home" class="case-study__back" data-nav="home"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span> Back to Home</a>
 
         <div class="about-grid">
           <figure class="about-portrait">
@@ -851,6 +1150,7 @@
     mobileMenu.classList.toggle("is-open", open);
     mobileMenu.setAttribute("aria-hidden", String(!open));
     body.classList.toggle("menu-open", open);
+    if (open && header) header.classList.remove("is-hidden");
   }
 
   if (navToggle) {
@@ -884,9 +1184,38 @@
   }
 
   let scrollTicking = false;
+  let lastScrollY = window.scrollY;
+  const SCROLL_DELTA_THRESHOLD = 6;
+
   function updateScrollEffects() {
     scrollTicking = false;
-    if (header) header.classList.toggle("is-scrolled", window.scrollY > 12);
+    const currentY = Math.max(0, window.scrollY);
+    const delta = currentY - lastScrollY;
+
+    if (header) {
+      header.classList.toggle("is-scrolled", currentY > 12);
+
+      // Always keep navbar visible at top or while mobile menu is open
+      if (currentY <= 40 || (mobileMenu && mobileMenu.classList.contains("is-open"))) {
+        header.classList.remove("is-hidden");
+        lastScrollY = currentY;
+      } else if (delta > SCROLL_DELTA_THRESHOLD) {
+        // Scrolling down → hide navbar
+        header.classList.add("is-hidden");
+        lastScrollY = currentY;
+      } else if (delta < -SCROLL_DELTA_THRESHOLD) {
+        // Scrolling up → show navbar
+        header.classList.remove("is-hidden");
+        lastScrollY = currentY;
+      }
+    } else {
+      lastScrollY = currentY;
+    }
+
+    if (!viewProject.hidden && activeFurryController) {
+      activeFurryController.update();
+    }
+
     if (viewHome.hidden || !processList) return;
 
     const sectionRect = processList.getBoundingClientRect();
@@ -1005,6 +1334,16 @@
       if (!url || url === "#resume") {
         e.preventDefault();
         showToast("Add your resume PDF path in js/data.js");
+      }
+      return;
+    }
+
+    const protoBtn = e.target.closest("[data-prototype-link]");
+    if (protoBtn) {
+      const url = protoBtn.getAttribute("data-prototype-link");
+      if (!url || url === "#prototype") {
+        e.preventDefault();
+        showToast("Add your Furry App prototype link in js/data.js");
       }
       return;
     }

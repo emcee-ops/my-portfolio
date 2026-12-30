@@ -201,9 +201,41 @@ window.PORTFOLIO_DATA = {
       role: "Product & UI/UX Designer",
       platform: "iOS & Android",
       tools: "Figma, FigJam",
-      image: null,
+      image: "assets/furry-thumbnail.jpg",
       externalPage: null,
+      // Replace with your live Figma prototype URL
+      prototypeUrl: "#prototype",
       mockupType: "furry",
+      approaches: [
+        {
+          index: "01",
+          image: "assets/furry-approach-1.jpg",
+          title: "Ask and Answered of our verified vet",
+          caption:
+            "Pin and visually separate verified vet comments so users immediately spot expert advice over community comments."
+        },
+        {
+          index: "02",
+          image: "assets/furry-approach-2.jpg",
+          title: "Schedule Appointment for your trusted vet nearby",
+          caption:
+            "Turn a post into a private vet visit in one tap, with clear prices, automatic pet details, and timely reminders."
+        },
+        {
+          index: "03",
+          image: "assets/furry-approach-3.jpg",
+          title: "Use it as Fur Parent or Veterinarian",
+          caption:
+            "Tailored onboarding paths built for both pet parents and veterinarians from day one."
+        },
+        {
+          index: "04",
+          image: "assets/furry-approach-4.jpg",
+          title: "Post, Comment, Interact & Customize Pet Profile",
+          caption:
+            "A fun social pet feed paired with a built-in Health Card so key details stay attached."
+        }
+      ],
       overview:
         "Furry App brings daily pet care routines—feeding, vaccinations, vet reminders, and milestone logs—together with a warm, distraction-free community feed where pet parents can share updates effortlessly.",
       problem:
